@@ -34,6 +34,15 @@ Seni tegid seda Packet Traceris. Täna oled sina Andra ja teed sama **serveriruu
 
     Esitab **igaüks** oma Classroomi repos ([Lab 06b - Andra Switch](https://classroom50.org/hkhk-avalused/it26-avalused/assignments)). Grupi pildid võivad olla samad, vastused kirjutab igaüks ise.
 
+!!! info "Kui serveriruumi ei saa: Packet Tracer"
+    Sama töö võib teha ka Packet Traceris. Sammud ja käsud on samad, erinev on ainult ühendus:
+
+    1. Lisa arvuti **PC0** ja kommutaator **2960**. Ühenda need **Console**-kaabliga (helesinine): arvutis **RS 232**, kommutaatoris **Console**.
+    2. Ava **PC0 → Desktop → Terminal**. Kiirus on ka siin **9600**. Vajuta **OK**.
+    3. Tee sammud 4–6 nagu all kirjas.
+
+    Pildid on ekraanipildid: `kaabel.png` = topoloogia, kus on näha konsoolikaabel; `putty.png` = Terminali seaded enne **OK** vajutamist; `show-run.png` = `show running-config` algus. README-s kirjuta kommutaatori numbriks `PT`.
+
 **Parool on kõikjal `1234`.**
 
 ## Kuidas ühendus käib
