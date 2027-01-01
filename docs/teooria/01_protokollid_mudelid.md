@@ -101,7 +101,7 @@ Alumised kihid toimetavad andmed õigesse arvutisse, aga arvutis jookseb korraga
 
 ## TCP/IP mudel
 
-Kui ISO akadeemikud alles jõnksutasid paberil kihte, oli teisel pool Atlandit juba valmis midagi, mis tegelikult töötas. 1974. aastal avaldasid **Vint Cerf** ja **Bob Kahn** artikli, mis kirjeldas protokolli pakettide edastamiseks võrkude vahel.[^cerf] Sellest sai TCP/IP — protokollide komplekt, mida USA kaitseministeeriumi ARPANET hakkas kohe kasutama.
+Kui ISO akadeemikud alles jõnksutasid paberil kihte, oli teisel pool Atlandit juba valmis midagi, mis tegelikult töötas. 1974. aastal avaldasid **Vint Cerf** ja **Bob Kahn** artikli, mis kirjeldas protokolli pakettide edastamiseks võrkude vahel.[^cerf] Sellest sai TCP/IP — protokollide komplekt, mille ARPANET võttis ligi kümme aastat hiljem kasutusele.
 
 1. jaanuaril 1983 toimus ARPANET-is **"lipu päev"** (*flag day*) — kõik võrgusõlmed lülitati ühe päevaga NCP protokollilt TCP/IP-le. See oli riskantne, aga töötas. Sellest kuupäevast loetakse interneti sünnipäeva.
 
@@ -179,7 +179,7 @@ Protokollid ei teki iseenesest — neid loovad ja haldavad rahvusvahelised organ
 
 *Tabel 1.5. Peamised standardiorganisatsioonid*
 
-IETF haldab interneti protokolle läbi **RFC** (*Request for Comments*) dokumentide — näiteks RFC 791 defineerib IP protokolli ja RFC 793 TCP protokolli. Nimi on eksitav — "Request for Comments" kõlab nagu keegi küsib arvamust, aga tegelikult on RFC-d lõplikud standardid, mille järgi kogu internet töötab. Uued RFC-d lisanduvad pidevalt, kuid vanad jäävad kehtima, kui neid pole sõnaselgelt asendatud.[^rfc791]
+IETF haldab interneti protokolle läbi **RFC** (*Request for Comments*) dokumentide — näiteks RFC 791 defineerib IP protokolli ja RFC 9293 TCP protokolli (2022, asendas 1981. aasta RFC 793). Nimi on eksitav — "Request for Comments" kõlab nagu keegi küsib arvamust, aga paljud RFC-d on standardid, mille järgi kogu internet töötab. Kõik RFC-d siiski standardid ei ole: osa on ainult informatiivsed või katselised. Uued RFC-d lisanduvad pidevalt, kuid vanad jäävad kehtima, kui neid pole sõnaselgelt asendatud.[^rfc791]
 
 !!! info "Uuri ise"
     - [OSI vs TCP/IP — visuaalne selgitus](https://www.youtube.com/watch?v=3b_TAYtzuho) — animeeritud võrdlus kahe mudeli vahel

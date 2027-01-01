@@ -24,17 +24,17 @@ Erinevalt staatilisest marsruutimisest ([Praktikum 8](praktikum_08.md)), kus adm
 ## Topoloogia
 
 !!! note "Portide valik Packet Traceris"
-    Cisco 2811 ruuteril on vaikimisi **FastEthernet0/0**, **FastEthernet0/1** ja **GigabitEthernet0/0**. See juhend kasutab WAN-linkide jaoks FastEthernet porte ja LAN-i jaoks GigabitEthernet porti.
+    Siin on igal ruuteril vaja **kolme** liidest. Seepärast kasutame ruuterit **2911**, millel on `GigabitEthernet0/0`, `0/1` ja `0/2`. Praktikumide 7 ja 8 ruuteril 2811 on ainult kaks. G0/0 ja G0/1 lähevad ruuteritevahelistele linkidele, G0/2 kohtvõrku.
 
 ```text
                     [R2]
                    /    \
-            Fa0/0 /      \ Fa0/1
+             G0/0 /    \ G0/1
    Link A        /        \        Link B
    10.0.0.0/8   /          \       11.0.0.0/8
-              Fa0/0        Fa0/1
+              G0/0        G0/1
                [R1]--------[R3]
-                Fa0/1    Fa0/0
+                G0/1    G0/0
                    Link C
                   12.0.0.0/8
 ```
@@ -47,27 +47,32 @@ Iga ruuteri küljes on LAN:
 
 | Seade | Liides | Võrk | IP-aadress |
 |---|---|---|---|
-| R1 | Fa0/0 | Link A | 10.0.0.1 |
-| R1 | Fa0/1 | Link C | 12.0.0.1 |
-| R1 | G0/0 | LAN 1 | 192.168.1.1 |
-| R2 | Fa0/0 | Link A | 10.0.0.2 |
-| R2 | Fa0/1 | Link B | 11.0.0.2 |
-| R2 | G0/0 | LAN 2 | 192.168.2.1 |
-| R3 | Fa0/0 | Link C | 12.0.0.3 |
-| R3 | Fa0/1 | Link B | 11.0.0.3 |
-| R3 | G0/0 | LAN 3 | 192.168.3.1 |
+| R1 | G0/0 | Link A | 10.0.0.1 |
+| R1 | G0/1 | Link C | 12.0.0.1 |
+| R1 | G0/2 | LAN 1 | 192.168.1.1 |
+| R2 | G0/0 | Link A | 10.0.0.2 |
+| R2 | G0/1 | Link B | 11.0.0.2 |
+| R2 | G0/2 | LAN 2 | 192.168.2.1 |
+| R3 | G0/0 | Link C | 12.0.0.3 |
+| R3 | G0/1 | Link B | 11.0.0.3 |
+| R3 | G0/2 | LAN 3 | 192.168.3.1 |
+| PC1 | NIC | LAN 1 | 192.168.1.2 |
+| PC2 | NIC | LAN 2 | 192.168.2.2 |
+| PC3 | NIC | LAN 3 | 192.168.3.2 |
 
 *Tabel 10.1. IP-aadresside plaan*
+
+Maskid: ruuteritevahelistel linkidel `255.0.0.0` (/8), kohtvõrkudes `255.255.255.0` (/24). Iga arvuti default gateway on tema enda ruuteri G0/2 aadress. Ruuterite vahele pane **Copper Cross-Over** kaabel.
 
 ## Osa 1: Topoloogia ja põhikonfiguratsioon
 
 ### Samm 1: Lisa seadmed
 
-- 3× Router 2811, 3× Switch 2960, 3× PC
+- 3× Router 2911, 3× Switch 2960, 3× PC
 
 ### Samm 2: Kaabeldamine ja IP-aadressid
 
-Konfigureeri kõik ruuteri liidested ja PC-de IP-aadressid vastavalt tabelile. Ära unusta `no shutdown`!
+Konfigureeri kõik ruuteri liidesed ja PC-de IP-aadressid vastavalt tabelile. Ära unusta `no shutdown`!
 
 ### Samm 3: Lokaalne test
 
@@ -129,7 +134,7 @@ PC1 → PC3:
 tracert 192.168.3.2
 ```
 
-Tulemus peaks näitama otseteed R1 → R3 (läbi Link C, 1 hop).
+Tulemus peaks näitama otseteed R1 → R3 (läbi Link C). RIP-i meetrika on 1, `tracert` loetleb kolm rida: R1, R3 ja PC3.
 
 ## Osa 3: Link failure test
 
@@ -138,7 +143,7 @@ Eesmärk: näha, kuidas RIP leiab automaatselt alternatiivse tee, kui otsene lin
 ### Samm 1: Katkesta Link C (R1 ↔ R3)
 
 ```text
-R1(config)# interface Fa0/1
+R1(config)# interface G0/1
 R1(config-if)# shutdown
 ```
 
@@ -148,16 +153,16 @@ R1(config-if)# shutdown
 tracert 192.168.3.2
 ```
 
-Nüüd peaks traceroute näitama alternatiivset teed: R1 → R2 → R3 (läbi Link A + Link B, 2 hopi). RIP leidis automaatselt ümbersõidutee!
+Nüüd peaks traceroute näitama alternatiivset teed: R1 → R2 → R3 (läbi Link A + Link B, RIP-i meetrika 2). RIP leidis automaatselt ümbersõidutee!
 
 ### Samm 3: Taasta link
 
 ```text
-R1(config)# interface Fa0/1
+R1(config)# interface G0/1
 R1(config-if)# no shutdown
 ```
 
-Oota ~30 sekundit ja käivita tracert uuesti — marsruut peaks taastuma otsetee peale (1 hop).
+Oota ~30 sekundit ja käivita tracert uuesti — marsruut peaks taastuma otsetee peale (meetrika 1).
 
 ## Osa 4: OSPF konfigureerimine
 
@@ -224,7 +229,7 @@ R1# show ip route
 |---|---|---|---|
 | Tüüp | Distance-vector | Link-state | Hybrid |
 | Metric | Hop count | Cost (bandwidth) | Composite |
-| Max hop | 15 | Piiranguta | 224 |
+| Max hop | 15 | Piiranguta | 100 vaikimisi, kuni 255 |
 | Uuendused | 30 sek | Muutuste põhine | Muutuste põhine |
 | Konvergents | Aeglane | Kiire | Väga kiire |
 | Admin Distance | 120 | 110 | 90 |
@@ -238,7 +243,7 @@ R1# show ip route
 
 Selles praktikumis sa:
 
-- Konfigureerrisid RIP, OSPF ja EIGRP dünaamilise marsruutimise protokolle
+- Konfigureerisid RIP, OSPF ja EIGRP dünaamilise marsruutimise protokolle
 - Testisid lingi katkemise mõju ja automaatset taastumist
 - Kasutasid `tracert` käsku marsruudi jälgimiseks
 - Võrdlesid protokollide erinevusi (metric, konvergents, admin distance)

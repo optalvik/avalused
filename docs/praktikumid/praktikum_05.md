@@ -38,7 +38,7 @@ Mõõda kaabli otsast ~3–4 cm ja kasuta kaablikoorijat väliskile eemaldamisek
 
 ### Samm 2: Keerdpaaride lahtiharutamine
 
-Näed 4 keerdpaari (8 kiudu kokku). Haruata igaüks ettevaatlikult lahti ja siruta kiud täiesti sirgeks. Kasuta sõrmi või lauaserva kiudude sirgendamiseks — kõik kiud peavad olema ühel tasapinnal.
+Näed 4 keerdpaari (8 kiudu kokku). Haruta igaüks ettevaatlikult lahti ja siruta kiud täiesti sirgeks. Kasuta sõrmi või lauaserva kiudude sirgendamiseks — kõik kiud peavad olema ühel tasapinnal.
 
 ## Osa 2: Kiudude järjendamine (T-568B)
 
@@ -133,5 +133,5 @@ Selles praktikumis sa:
 
 - Valmistasid ette ja koorisid Cat5e kaabli
 - Järjendasid kiud T-568B standardi järgi
-- Paigaldasid ja krimppisid RJ-45 otsikud mõlemasse otsa
+- Paigaldasid ja krimpisid RJ-45 otsikud mõlemasse otsa
 - Testisid valmis kaablit kaablitesteriga

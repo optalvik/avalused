@@ -60,7 +60,7 @@ ping 192.168.1.1
 |---|---|
 | Reply from ... | Ühendus töötab |
 | Request timed out | Pakett ei jõudnud kohale või vastus ei tulnud tagasi |
-| Destination host unreachable | Ruuter ei tea teed sihtkoha võrku |
+| Destination host unreachable | Ruuter ei tea teed sihtkoha võrku või sihtseade ei vasta ARP-ile (vaata, kelle aadressilt teade tuleb) |
 
 *Tabel 14.2. ping tulemuste tõlgendamine*
 
@@ -86,7 +86,7 @@ tracert 8.8.8.8
   3    12 ms   8.8.8.8           ← sihtkoht
 ```
 
-Kui mõni hop näitab `* * *` (tähti) või suuri viivitusi, on probleem seal.
+Kui üks vahepealne hop näitab `* * *`, aga järgmised vastavad, on kõik korras: see ruuter lihtsalt ei vasta traceroute'ile. Kui alates mingist hop'ist on lõpuni ainult tärnid või püsib suur viivitus, otsi probleemi sealt.
 
 ### ipconfig / ifconfig — seadmete konfiguratsioon
 
@@ -121,7 +121,7 @@ ipconfig /renew
 nslookup google.com
 ```
 
-Kui vastab „Non-existent domain" — DNS ei lahenda nime. Kontrolli DNS-serveri seadet (`ipconfig /all`) ja DNS-serveri kättesaadavust (`ping [DNS-server]`).
+„Non-existent domain" tähendab, et DNS-server vastas, aga sellist nime pole: kontrolli kirjapilti. „DNS request timed out" tähendab, et DNS-server ei vasta: kontrolli DNS-serveri seadet (`ipconfig /all`) ja DNS-serveri kättesaadavust (`ping [DNS-server]`).
 
 ### Cisco show-käsud
 

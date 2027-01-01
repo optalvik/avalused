@@ -175,7 +175,7 @@ Leht peaks avanema — DNS lahendas nime IP-aadressiks ja HTTP server vastas.
 
 Selles praktikumis sa:
 
-- Konfigureerrisid ruuteri DHCP serverina (pool, excluded addresses, DNS)
+- Konfigureerisid ruuteri DHCP serverina (pool, excluded addresses, DNS)
 - Seadistasid DNS serveri A-kirjetega
 - Testisid DHCP tööd (`show ip dhcp binding`)
 - Testisid DNS-i (`nslookup`, `ping` nimega)

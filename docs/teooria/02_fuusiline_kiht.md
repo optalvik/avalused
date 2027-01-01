@@ -161,12 +161,12 @@ Kus fiiberkiudu kasutatakse? ISP-de tuumvõrgus (Tallinna ja Tartu vahel näitek
 
 | Tüüp | Südamiku läbimõõt | Max vahemaa | Valgusallikas | Kasutus |
 |---|---|---|---|---|
-| Multimode (MM) | 50–62.5 μm | Kuni 2 km | LED | Hooned, kampused |
+| Multimode (MM) | 50–62.5 μm | Kuni 2 km (10 Gbps: ~300–400 m) | LED või VCSEL-laser | Hooned, kampused |
 | Singlemode (SM) | 8–10 μm | Kuni 100+ km | Laser | ISP-d, linnadevaheline |
 
 *Tabel 2.7. Fiiberoptiliste kaablite tüübid*
 
-Multimode kasutab LED valgusallikat ja laiemat südamikku — signaal põrkub kiu sees mitmel trajektooril, mis piirab kaugust. Singlemode kasutab laserit ja kitsast südamikku — signaal liigub ainult ühel trajektooril, mis võimaldab palju pikemaid vahemaid. Lihtne reegel: hoone sees multimode, hoonete vahel singlemode.
+Multimode kasutab LED- või odavat VCSEL-laserallikat ja laiemat südamikku — signaal põrkub kiu sees mitmel trajektooril, mis piirab kaugust. Singlemode kasutab laserit ja kitsast südamikku — signaal liigub ainult ühel trajektooril, mis võimaldab palju pikemaid vahemaid. Lihtne reegel: hoone sees multimode, hoonete vahel singlemode.
 
 !!! info "WDM — üks kiud, mitu kanalit"
     Wavelength Division Multiplexing võimaldab ühes fiiberkius saata mitu erinevat valguse lainepikkust korraga — nagu raadiojaamad, mis on kõik õhus samaaegselt, kuid erinevatel sagedustel. Üks õhuke klaaskiud suudab nii kanda kordades rohkem andmeid.
@@ -230,7 +230,7 @@ Füüsiline kiht vastutab bittide transportimise eest füüsilise meediumi kaudu
     100 Mbps kasutab eraldi paare saatmiseks (TX) ja vastuvõtmiseks (RX). 1 Gbps vajab suuremat läbilaskevõimet ja kasutab kõiki 4 paari samaaegselt kahes suunas (bi-directional).
 
 ??? question "4. Mis vahe on multimode ja singlemode fiibril?"
-    Multimode kasutab laiemat südamikku (50–62.5 μm) ja LED valgusallikat — lühemate vahemaade jaoks (kuni 2 km). Singlemode kasutab kitsast südamikku (8–10 μm) ja laserit — pikkade vahemaade jaoks (kuni 100+ km).
+    Multimode kasutab laiemat südamikku (50–62.5 μm) ja LED- või VCSEL-valgusallikat — lühemate vahemaade jaoks (kuni 2 km). Singlemode kasutab kitsast südamikku (8–10 μm) ja laserit — pikkade vahemaade jaoks (kuni 100+ km).
 
 ??? question "5. Miks pole crossover-kaabel tänapäeval enam vajalik?"
     Tänapäeva võrguseadmed toetavad Auto-MDIX funktsiooni, mis tuvastab automaatselt kaabli tüübi ja vahetab vajadusel TX/RX ümber. Seega töötab enamikel tänapäevastel seadmetel straight-through kaabel ka seal, kus varem oli vaja crossoverit.

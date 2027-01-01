@@ -15,11 +15,11 @@ tags:
 
 ## Kuidas kõik algas
 
-1960ndatel olid arvutid toasuurused masinad, mis maksid miljoneid. Igaüks töötas eraldi — kui teadlane Californias tahtis andmeid jagada kolleegiga Stanfordis, pidi ta saatma lindikasseti postiga.
+1960ndatel olid arvutid toasuurused masinad, mis maksid miljoneid. Igaüks töötas eraldi — kui teadlane Bostonis tahtis andmeid jagada kolleegiga Californias, pidi ta saatma lindikasseti postiga.
 
-USA kaitseministeeriumi agentuur DARPA tahtis seda muuta. Nii sündis **ARPANET**.[^leiner]
+USA kaitseministeeriumi agentuur ARPA (hilisem DARPA) tahtis seda muuta. Nii sündis **ARPANET**.[^leiner]
 
-**29. oktoobril 1969** saadeti esimene sõnum kahe arvuti vahel — UCLA-st Stanfordi ülikooli. Sõnum pidi olema *LOGIN*, aga süsteem jooksis kahe tähe järel kokku. Esimene sõnum, mis kunagi üle arvutivõrgu läks, oli seega **"LO"**.[^arpanet]
+**29. oktoobril 1969** saadeti esimene sõnum kahe arvuti vahel — UCLA-st Stanfordi uurimisinstituuti (SRI). Sõnum pidi olema *LOGIN*, aga süsteem jooksis kahe tähe järel kokku. Esimene sõnum, mis kunagi üle arvutivõrgu läks, oli seega **"LO"**.[^arpanet]
 
 <figure markdown="span">
   ![ARPANET IMP log](../assets/t00_arpanet_imp_log.png)
@@ -30,7 +30,7 @@ USA kaitseministeeriumi agentuur DARPA tahtis seda muuta. Nii sündis **ARPANET*
 
 | Aasta | Sündmus | Miks oluline |
 |---|---|---|
-| 1969 | Esimene ARPANET ühendus: UCLA ↔ Stanford | Tõestus, et arvutid saavad üle telefoniliini suhelda |
+| 1969 | Esimene ARPANET ühendus: UCLA ↔ SRI | Tõestus, et arvutid saavad üle telefoniliini suhelda |
 | 1973 | ARPANET laienes Londonisse ja Norrasse | Esimene rahvusvaheline arvutivõrk |
 | 1974 | Vint Cerf ja Bob Kahn leiutavad TCP/IP | "Ühine keel", mis ühendab erinevad võrgud |
 | 1983 | TCP/IP saab standardiks | Interneti ametlik sünniaasta — ARPANET läheb üle TCP/IP-le |
@@ -70,12 +70,12 @@ Eestis ühendab **TLL-IX** (Tallinn Internet Exchange) kohalikud teenusepakkujad
 
 Kuidas jõuab internet Eestisse? Vastus peitub ookeanipõhjas. Üle 95% rahvusvahelisest internetiliiklusest liigub **merepõhjakaableid** mööda — fiiberkiude, mis on õhemad kui aiavoolik, aga ühendavad mandreid.[^submarine] Kokku on selliseid kaableid üle 500 ja nende kogupikkus ületab 1,3 miljonit kilomeetrit.
 
-Eestit ühendavad maailmaga mitu merepõhjakaablit, sealhulgas **C-Lion1** (Helsinki–Rostock) ja **Eastern Light / Baltic Connector** kaablid Soome kaudu. 2024. aastal said uudiseks ka kaablite haavatavus — Läänemere põhjas on kaableid kahjustatud ankrutega, mis tõi teravalt esile merepõhja infrastruktuuri kaitse vajaduse.[^balticcable]
+Eestit ühendavad maailmaga mitu merepõhjakaablit, sealhulgas **EE-S1** Rootsi ja mitu Tallinna–Helsingi kaablit. Soomest edasi Saksamaale viib **C-Lion1** (Helsinki–Rostock). 2023. ja 2024. aastal sai uudiseks ka kaablite haavatavus — Läänemere põhjas on kaableid kahjustatud ankrutega, mis tõi teravalt esile merepõhja infrastruktuuri kaitse vajaduse.[^balticcable]
 
 | Kaabel | Marsruut | Pikkus | Kiirus |
 |---|---|---|---|
 | C-Lion1 | Helsinki – Rostock | 1 172 km | 144 Tbps |
-| EE-S Link | Tallinn – Stockholm (planeeritud) | ~400 km | — |
+| EE-S1 | Tallinn – Kärdla – Stavsnäs (Rootsi) | 240 km | — |
 | Baltic Sea kaablid | Ühendavad Skandinaavia ja Kesk-Euroopa | tuhandeid km | varieerub |
 
 *Tabel 0.2. Eestit puudutavad merepõhjakaablid*
@@ -96,7 +96,7 @@ Eesti on ka e-riigina tuntud: X-tee (andmevahetuskiht), e-residentsus, digiallki
 
 ## Kokkuvõte
 
-Arvutivõrgud said alguse 1969. aastal, kui ARPANET ühendas neli USA ülikooli. TCP/IP protokoll (1983) lõi ühise keele, mis võimaldas eri võrkudel omavahel suhelda. World Wide Web (1990) tegi interneti visuaalseks ja kättesaadavaks kõigile. Tänapäeval on internet võrkude võrk, mida haldavad ISP-d ja internet exchange'id nagu Eesti TLL-IX.
+Arvutivõrgud said alguse 1969. aastal, kui ARPANET ühendas neli USA ülikooli ja uurimisasutust. TCP/IP protokoll (1983) lõi ühise keele, mis võimaldas eri võrkudel omavahel suhelda. World Wide Web (1990) tegi interneti visuaalseks ja kättesaadavaks kõigile. Tänapäeval on internet võrkude võrk, mida haldavad ISP-d ja internet exchange'id nagu Eesti TLL-IX.
 
 ---
 
@@ -106,10 +106,10 @@ Arvutivõrgud said alguse 1969. aastal, kui ARPANET ühendas neli USA ülikooli.
     Arvutivõrk on kahe või enama seadme ühendus, mis võimaldab neil omavahel andmeid jagada ja ressursse kasutada.
 
 ??? question "2. Mis oli ARPANET ja miks see loodi?"
-    ARPANET oli esimene suurem arvutivõrk, mille lõi USA kaitseministeeriumi agentuur DARPA 1969. aastal. Eesmärk oli ühendada ülikoolid ja teadusasutused, et jagada andmeid ja arvutusressursse.
+    ARPANET oli esimene suurem arvutivõrk, mille lõi USA kaitseministeeriumi agentuur ARPA (hilisem DARPA) 1969. aastal. Eesmärk oli ühendada ülikoolid ja teadusasutused, et jagada andmeid ja arvutusressursse.
 
 ??? question "3. Mis juhtus 29. oktoobril 1969?"
-    Saadeti esimene sõnum üle arvutivõrgu — UCLA-st Stanfordi ülikooli. Sõnum pidi olema LOGIN, aga süsteem jooksis kokku kahe tähe järel. Esimene edukalt edastatud sõnum oli "LO".
+    Saadeti esimene sõnum üle arvutivõrgu — UCLA-st Stanfordi uurimisinstituuti (SRI). Sõnum pidi olema LOGIN, aga süsteem jooksis kokku kahe tähe järel. Esimene edukalt edastatud sõnum oli "LO".
 
 ??? question "4. Miks on TCP/IP oluline?"
     TCP/IP on protokollistik, mis lõi "ühise keele" erinevatele võrkudele. Tänu TCP/IP-le saavad eri tootjate seadmed ja eri tüüpi võrgud omavahel suhelda — ilma selleta poleks internetti.

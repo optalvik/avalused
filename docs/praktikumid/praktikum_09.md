@@ -41,6 +41,9 @@ PC1 ─┘      G0/1    G0/0   G0/0    G0/1        └─ PC3
 
 *Tabel 9.1. IP-aadresside plaan*
 
+!!! info "Avalikud aadressid laboris"
+    `172.230.10.0` ja `221.123.1.0` ei ole privaatsed vahemikud: privaatne on ainult `172.16.0.0` – `172.31.255.255` ([Peatükk 8](../teooria/08_ipv4.md)). Packet Traceris see ei sega, aga päris sisevõrgus kasuta RFC 1918 aadresse.
+
 ## Osa 1: Topoloogia
 
 Lisa seadmed: 2 ruuterit **2911** (R0, R1), 2 kommutaatorit 2960 (SW0, SW1) ja 4 arvutit (PC0–PC3).

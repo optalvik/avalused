@@ -54,7 +54,7 @@ Kui LAN katab ühte hoonet ja MAN ühte linna, siis WAN ulatub üle riikide ja m
 
 WAN erineb LAN-ist mitmel olulisel moel. Esiteks, seda ei oma üks organisatsioon — WAN koosneb paljude ISP-de, riikide ja ettevõtete infrastruktuurist. Teiseks, kiirus on tavaliselt madalam ja viivitus suurem, sest andmed peavad läbima tuhandeid kilomeetreid. Kolmandaks, kasutatakse teistsugust tehnoloogiat — fiiberkiudu, satelliite ja merepõhjakaableid.
 
-Üle 95% rahvusvahelisest internetiliiklusest liigub **merepõhjakaableid** mööda — mitte satelliitide kaudu, nagu paljud arvavad. Kokku on selliseid kaableid üle 500, kogupikkusega üle 1,3 miljoni kilomeetri. Ja jah, haid tõesti närivad neid vahel.
+Üle 95% rahvusvahelisest internetiliiklusest liigub **merepõhjakaableid** mööda — mitte satelliitide kaudu, nagu paljud arvavad. Kokku on selliseid kaableid üle 500, kogupikkusega üle 1,3 miljoni kilomeetri. Kui kaabel katkeb, on süüdi enamasti kalalaev või ankur, mitte hai — haide osa riketes on alla 1%.
 
 ## Võrgutüüpide võrdlus
 

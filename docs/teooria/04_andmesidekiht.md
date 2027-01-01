@@ -20,7 +20,7 @@ tags:
 
 1973\. aastal tahtis **Bob Metcalfe** Xerox PARC laboris Californias lahendada üht lihtsat probleemi: kuidas jagada üht laserprinterit mitme arvuti vahel? Tema lahendus oli kirjutada memo pealkirjaga "Alto Aloha Network" — inspiratsiooniks seesama Hawaii ALOHAnet, millest juhtmevabade võrkude peatükis juttu oli. Ainult et Metcalfe pani raadiolainete asemel koaksiaalkaabli. Koos **David Boggsiga** ehitasid nad süsteemi, mis töötas kiirusega 2.94 Mbps, ja Metcalfe nimetas selle **Ethernet** — vana füüsikateoreetilise "eetri" järgi, mis pidi täitma kogu universumi.
 
-Mis seejärel juhtus? Xerox hoidis Etherneti lukus. Metcalfe sai vihaseks, lahkus ja asutas oma firma **3Com**. Ta veenis kolme suurt — DEC, Intel ja Xerox — koos avatud standardi looma. 1985. aastal sündis **IEEE 802.3** ja igaüks võis Etherneti kasutada. IBM'i suletud Token Ring suri välja. Avatud Ethernet võitis — ja võidab siiani. Sellest 2.94 Mbps eksperimendist on saanud tehnoloogia, mis töötab tänapäeval kiirusega 400 Gbps.
+Mis seejärel juhtus? Xerox hoidis Etherneti lukus. Metcalfe sai vihaseks, lahkus ja asutas oma firma **3Com**. Ta veenis kolme suurt — DEC, Intel ja Xerox — koos avatud standardi looma. 1983. aastal kinnitati standard **IEEE 802.3** ja igaüks võis Etherneti kasutada. IBM'i suletud Token Ring suri välja. Avatud Ethernet võitis — ja võidab siiani. Sellest 2.94 Mbps eksperimendist on saanud tehnoloogia, mis töötab tänapäeval kiirusega kuni 800 Gbps.
 
 Andmesidekiht (*Data Link Layer*, OSI kiht 2) on see koht, kus Ethernet elab. Mäletad OSI mudelit protokollide peatükist? Kiht 1 oli füüsiline — bitid kaablis. Kiht 2 on esimene, mis nendele bittidele tähenduse annab. Kui füüsiline kiht kannab tooreid bitte, siis andmesidekiht organiseerib need **kaadriteks** (*frames*), kleebib peale aadressid ja kontrollib, kas midagi läks teel katki. Mõtle sellest nii: füüsiline kiht on maantee, andmesidekiht on postiteenus — ta teab, kes saatis, kellele läheb ja kas pakk jõudis tervelt kohale.
 
@@ -131,8 +131,8 @@ Switch# show mac address-table
 -------------------------------------------
 Vlan    Mac Address       Type        Ports
 ----    -----------       --------    -----
-   1    AA:AA:AA:AA:AA:01 DYNAMIC     Fa0/1
-   1    BB:BB:BB:BB:BB:02 DYNAMIC     Fa0/2
+   1    aaaa.aaaa.aa01    DYNAMIC     Fa0/1
+   1    bbbb.bbbb.bb02    DYNAMIC     Fa0/2
 ```
 
 **DYNAMIC** tähendab, et kommutaator õppis selle aadressi ise liiklusest. Kirjed aeguvad tavaliselt 300 sekundi (5 minuti) pärast — kui seade selle aja jooksul midagi ei saada, kustutab kommutaator kirje tabelist ja järgmine kaader läheb jälle floodimisele.
@@ -151,6 +151,9 @@ Võrgus on täpselt samamoodi:
 - **MAC-aadress** = praegune sõiduk ja juht. Muutub iga etapiga.
 
 Kui su arvuti saadab päringu Google'ile, jääb IP-aadress samaks (192.168.1.10 → 8.8.8.8) kogu tee jooksul. Aga igal hüppel (*hop*) eemaldab ruuter vana kaadri ja ehitab uue — uue lähte-MAC ja siht-MAC-iga. Su kodune ruuter paneb kaadri peale oma MAC-i, järgmine ruuter paneb oma, järgmine jälle oma. IP on reis, MAC on praegune sõiduk.
+
+!!! note "Erand: NAT"
+    Sihtaadress 8.8.8.8 jääb samaks, aga lähte-IP vahetab kodune ruuter internetti minnes oma avaliku aadressi vastu. Seda nimetatakse NAT-iks ja sellest räägib [Peatükk 8](08_ipv4.md). Ilma NAT-ita, näiteks kahe kontori vahel, ei muutu kumbki IP-aadress.
 
 Miks see nii on? Sest MAC-aadress töötab ainult **ühes võrgusegmendis** — sinu arvutist lähima ruuterini. Ruuter on kahe võrgu piir. Tema ühel pool on su kodune võrk, teisel pool interneti järgmine lõik. Igal lõigul kehtivad oma MAC-aadressid.
 
@@ -179,7 +182,7 @@ Andmesidekiht on see, kus Ethernet elab — tehnoloogia, mis sündis 1973. aasta
     Unicast saadab andmed ühele konkreetsele seadmele (konkreetne MAC). Broadcast saadab kõigile segmendis olevatele seadmetele (MAC: FF:FF:FF:FF:FF:FF). Broadcast'i kasutavad ARP ja DHCP.
 
 ??? question "4. Miks MAC-aadress muutub iga ruuteri juures, kuid IP-aadress jääb samaks?"
-    MAC-aadress on mõeldud lokaalse segmendi edastamiseks — iga ruuter asendab lähte- ja siht-MAC-id oma segmendi jaoks. IP-aadress on globaalne identifikaator, mis näitab lõplikku saatjat ja vastuvõtjat kogu tee jooksul.
+    MAC-aadress on mõeldud lokaalse segmendi edastamiseks — iga ruuter asendab lähte- ja siht-MAC-id oma segmendi jaoks. IP-aadress on globaalne identifikaator, mis näitab lõplikku saatjat ja vastuvõtjat kogu tee jooksul (erand: NAT vahetab privaatse lähte-IP avaliku vastu).
 
 ??? question "5. Mida teeb FCS väli Ethernet-kaadris?"
     FCS sisaldab CRC kontrollsummat. Saatja arvutab selle kaadri sisu põhjal, vastuvõtja kontrollib — kui tulemused erinevad, on kaader vigane ja visatakse ära. CRC tuvastab vigu, aga ei paranda neid.

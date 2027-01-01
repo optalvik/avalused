@@ -90,7 +90,7 @@ ARPANET-i arvutid pidid omavahel suhtlema, aga ainuke olemasolev infrastruktuur 
 
 Selleks loodigi **modem** (**mo**dulator-**dem**odulator) — seade, mis teisendab digitaalsed andmed analoogsignaaliks saatmiseks ja vastuvõtmisel tagasi digitaalseks. Kui oled piisavalt vana (või oled filme vaadanud), siis mäletad ehk seda iseloomulikku kriiksuvat heli, mida dial-up modem tegi ühenduse loomisel — see oligi kahe modemi "käepigistus".
 
-Esimesed modemid (AT&T, 1958) suutsid edastada vaid 300 bitti sekundis. 1990ndate dial-up modemid jõudsid 56 kbps-ni — ühe MP3 (4 MB) allalaadimine võttis sellega ~10 minutit. Täna pakuvad fiibermodemid (ONT) kiirust kuni 10 Gbps — see on üle 170 000 korra kiirem.
+Esimesed kommertsmodemid (Bell 101, 1958) edastasid vaid 110 bitti sekundis, järgmine põlvkond (Bell 103, 1962) 300 bitti sekundis. 1990ndate dial-up modemid jõudsid 56 kbps-ni — ühe MP3 (4 MB) allalaadimine võttis sellega ~10 minutit. Täna pakuvad fiibermodemid (ONT) kiirust kuni 10 Gbps — see on üle 170 000 korra kiirem.
 
 ---
 
@@ -118,7 +118,7 @@ Nii sündis **hub** — sisuliselt multiport repeater. Iga arvuti sai oma kaabli
   <figcaption>Joonis 0.12. Hub saadab andmed kõigile portidele (Talvik, 2025). Loodud tehisintellekti abil.</figcaption>
 </figure>
 
-Miks see probleem on? Kujuta ette, et hub on nagu ühe toaga kontor, kus kõik peavad kõva häälega rääkima. Kui üks inimene räägib, peavad kõik teised ootama — muidu keegi ei kuule midagi. Mida rohkem inimesi toas, seda rohkem tekib olukordi, kus kaks inimest üritavad korraga rääkida. Seda nimetatakse **kollisiooniks**. Pärast kollisiooni peavad mõlemad ootama juhusliku aja ja uuesti proovima. Lisaks jagati kogu 10 Mbit/s ribalaiust KÕIGI seadmete vahel — viiekümne arvutiga jäi igale seadmele alla 200 kbit/s, millest ei piisanud isegi lihtsa veebilehe avamiseks.
+Miks see probleem on? Kujuta ette, et hub on nagu ühe toaga kontor, kus kõik peavad kõva häälega rääkima. Kui üks inimene räägib, peavad kõik teised ootama — muidu keegi ei kuule midagi. Mida rohkem inimesi toas, seda rohkem tekib olukordi, kus kaks inimest üritavad korraga rääkida. Seda nimetatakse **kollisiooniks**. Pärast kollisiooni peavad mõlemad ootama juhusliku aja ja uuesti proovima. Lisaks jagati kogu 10 Mbit/s ribalaiust KÕIGI seadmete vahel — viiekümne arvutiga jäi igale seadmele keskmiselt kuni 200 kbit/s, kollisioonide tõttu tegelikult veel vähem.
 
 !!! warning "Hub on ajalooline seade"
     Tänapäeval hub'e enam ei müüda ega kasutata — need asendati kommutaatoritega. Aga hub'i mõistmine aitab aru saada, MIKS kommutaator loodi.
@@ -151,7 +151,7 @@ Samal ajal kasvas ARPANET kiiresti — ülikoolid, teadusasutused, sõjavägi. I
 
 **Ruuter** lahendas selle probleemi. Erinevalt hub'ist ja bridge'ist, mis töötavad ühe võrgu sees, ühendab ruuter **erinevaid** võrke ja suunab andmeid **IP-aadresside** järgi. Kui kommutaator on nagu postiljon, kes jagab kirju ühes majas, siis ruuter on nagu maanteeviidasüsteem: "Tallinn vasakule, Tartu paremale".
 
-**Cisco** ajalugu on siinkohal oluline. 1984. aastal lõid Stanfordi ülikooli töötajad **Leonard Bosack** ja **Sandy Lerner** firma nimega *cisco Systems* (jah, väikese tähega!). Nende esimene toode oli multiprotokolliline ruuter, mis suutis ühendada eri tüüpi võrke. See lahendas nii suure probleemi, et Ciscost sai kiiresti võrgumaailma domineeriv jõud — ja on seda siiani.
+**Cisco** ajalugu on siinkohal oluline. 1984. aastal lõid Stanfordi ülikooli töötajad **Leonard Bosack** ja **Sandy Lerner** firma nimega *cisco Systems* (jah, väikese tähega!). Nende esimene toode oli DEC-i arvutite võrguliides (MEIS, 1985), aga läbimurde tõi 1986. aastal multiprotokolliline ruuter **AGS**, mis suutis ühendada eri tüüpi võrke. See lahendas nii suure probleemi, et Ciscost sai kiiresti võrgumaailma domineeriv jõud — ja on seda siiani.
 
 Aga Cisco pole kaugeltki ainuke tegija:
 
@@ -223,7 +223,7 @@ Hub'iga jagasid kõik arvutid ühte 10 Mbit/s torujuhet. Kommutaatoriga sai iga 
 
 *Tabel 0.6. Hub vs kommutaator*
 
-Kommutaatorist lähemalt [Peatükk 4: Andmesidekiht](04_andmesidekiht.md) ja [Praktikumis 7](../praktikumid/praktikum_07.md) näed MAC-tabelit oma silmaga.
+Kommutaatorist lähemalt [Peatükk 4: Andmesidekiht](04_andmesidekiht.md) ja [Praktikumis 6](../praktikumid/praktikum_06.md) näed MAC-tabelit oma silmaga.
 
 ---
 
@@ -315,7 +315,7 @@ Kõige levinum kaabel kohtvõrkudes. Sees on neli paari vaskjuhtmeid, mis on **k
 
 *Tabel 0.8. UTP kaablikategooriad*
 
-Kaablitest lähemalt [Peatükk 2: Füüsiline kiht](02_fuusiline_kiht.md) ja [Praktikumis 6](../praktikumid/praktikum_06.md) ehitad ise Ethernet-kaabli!
+Kaablitest lähemalt [Peatükk 2: Füüsiline kiht](02_fuusiline_kiht.md) ja [Praktikumis 5](../praktikumid/praktikum_05.md) ehitad ise Ethernet-kaabli!
 
 ### Fiiberkiud (*fiber optic*)
 
@@ -333,7 +333,7 @@ Andmed liiguvad **raadiolainetel**. Mugav — ei vaja kaablit — aga aeglasem j
 |---|---|---|---|---|---|
 | Vask (UTP) | Elekter | Kuni 10 Gbps | ~100 m | Odav | LAN |
 | Fiiberkiud | Valgus | Kuni 100+ Gbps | Kümned km | Kallis | WAN, DC |
-| WiFi | Raadio | Kuni 9.6 Gbps | ~30-50 m | Keskmine | Mobiilne |
+| WiFi | Raadio | Kuni 46 Gbps (WiFi 7, teoreetiline) | ~30-50 m | Keskmine | Mobiilne |
 
 *Tabel 0.9. Võrgumeediumite võrdlus*
 
@@ -388,7 +388,7 @@ Väikeses kontoris piisab ühest kommutaatorist ja ruuterist. Aga mis juhtub, ku
 
 ## Kokkuvõte
 
-Iga võrguseade tekkis konkreetse probleemi lahendamiseks: modem (1958) ühendas arvuti telefoniliiniga, repeater pikendas signaali ulatust, hub (1980ndad) ühendas mitu arvutit aga oli rumal, bridge õppis MAC-aadresse, ruuter (1984, Cisco) ühendas eri võrgud, kommutaator (1990, Kalpana) tegi hub'i nutikaks, tulemüür (1992) lisas turvalisuse ja WiFi AP (1999) kaotas kaablid. Seadmeid toodavad paljud firmad — Cisco on turuliidr, aga Juniper, Huawei, MikroTik (Läti!), HP/Aruba, Ubiquiti, Fortinet ja teised on samuti olulised tegijad.
+Iga võrguseade tekkis konkreetse probleemi lahendamiseks: modem (1958) ühendas arvuti telefoniliiniga, repeater pikendas signaali ulatust, hub (1980ndad) ühendas mitu arvutit aga oli rumal, bridge õppis MAC-aadresse, ruuter (1986, Cisco AGS) ühendas eri võrgud, kommutaator (1990, Kalpana) tegi hub'i nutikaks, tulemüür (1992) lisas turvalisuse ja WiFi AP (1999) kaotas kaablid. Seadmeid toodavad paljud firmad — Cisco on turuliidr, aga Juniper, Huawei, MikroTik (Läti!), HP/Aruba, Ubiquiti, Fortinet ja teised on samuti olulised tegijad.
 
 ---
 
@@ -400,8 +400,8 @@ Iga võrguseade tekkis konkreetse probleemi lahendamiseks: modem (1958) ühendas
 ??? question "2. Mis vahe on hub'il ja kommutaatoril?"
     Hub saadab liikluse KÕIGILE portidele, tekivad kollisioonid, ribalaiust jagatakse. Kommutaator õpib MAC-aadresside järgi, milline seade on millise pordi taga, ja saadab ainult õigesse porti. Iga port saab täiskiiruse.
 
-??? question "3. Mis aastal asutati Cisco ja milline oli nende esimene toode?"
-    Cisco asutati 1984. aastal Stanfordi ülikooli töötajate Leonard Bosacki ja Sandy Lerneri poolt. Esimene toode oli multiprotokolliline ruuter, mis suutis ühendada eri tüüpi võrke.
+??? question "3. Mis aastal asutati Cisco ja milline toode tõi neile läbimurde?"
+    Cisco asutati 1984. aastal Stanfordi ülikooli töötajate Leonard Bosacki ja Sandy Lerneri poolt. Läbimurde tõi multiprotokolliline ruuter AGS (1986), mis suutis ühendada eri tüüpi võrke.
 
 ??? question "4. Nimeta kolm ruuterite tootjat peale Cisco."
     Juniper Networks, Huawei, MikroTik (Läti!), Arista, TP-Link, Netgear, ASUS (sobivad kõik nendest).

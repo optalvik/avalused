@@ -25,7 +25,7 @@ Eelmistes peatükkides jõudsime paketi õige arvutini — IP-aadress ütleb "mi
 
 Kuidas arvuti teab, et see pakett on YouTube'i jaoks, mitte e-maili jaoks?
 
-1980ndate alguses seisid **Vint Cerf** ja **Bob Kahn** sama küsimuse ees. Lahendus: lisada igale paketile **pordi number** — "korteri number" arvuti sees. IP-aadress on maja aadress, port on korteri number. Ilma korteri numbrita jõuab kiri küll majja, aga keegi ei tea, kellele see kuulub.
+1970ndatel seisid **Vint Cerf** ja **Bob Kahn** sama küsimuse ees. Lahendus: lisada igale paketile **pordi number** — "korteri number" arvuti sees. IP-aadress on maja aadress, port on korteri number. Ilma korteri numbrita jõuab kiri küll majja, aga keegi ei tea, kellele see kuulub.
 
 ## Pordid — kuidas see praktikas töötab
 
@@ -60,7 +60,7 @@ Need pordid peaksid IT-spetsialistil peas olema:
 | 53 | TCP/UDP | DNS | Kui see ei tööta, "internet on katki" |
 | 67/68 | UDP | DHCP | IP-aadresside automaatne jagamine |
 | 80 | TCP | HTTP | Veebilehed (krüpteerimata) |
-| 443 | TCP | HTTPS | Veebilehed (krüpteeritud) — enamik tänapäeval |
+| 443 | TCP (HTTP/3: UDP) | HTTPS | Veebilehed (krüpteeritud) — enamik tänapäeval |
 
 *Tabel 7.2. Pordid, mida IT-spetsialist peab teadma*
 
@@ -100,7 +100,7 @@ See on **3-way handshake** — kolm paketti enne, kui ühtegi "päris" andmebait
 
     *TCP kõnnib baari ja ütleb: “Ma tahaksin õlut.” Baarmen vastab: “Sa tahad õlut?” TCP ütleb: “Jah, ma tahan õlut.”"* — 3-way handshake isegi baaris.
 
-Pärast ühenduse loomist nummerdab TCP iga segmendi. Vastuvõtja kinnitab igat ACK-ga. Kinnitust ei tule? TCP saadab uuesti. Segmendid tulevad vales järjekorras? TCP paneb õigesti kokku. Ühendus läbi? Mõlemad pooled teevad korrektse lõpetamise (FIN → ACK → FIN → ACK).
+Pärast ühenduse loomist nummerdab TCP iga segmendi. Vastuvõtja kinnitab ACK-ga, kui kaugele andmed on kohale jõudnud. Kinnitust ei tule? TCP saadab uuesti. Segmendid tulevad vales järjekorras? TCP paneb õigesti kokku. Ühendus läbi? Mõlemad pooled teevad korrektse lõpetamise (FIN → ACK → FIN → ACK).
 
 ## UDP — "postkaart"
 
@@ -116,7 +116,7 @@ Miks keegi seda kasutaks? Sest mõnikord on **kiirus tähtsam kui täpsus**. Rä
 | | TCP | UDP |
 |---|---|---|
 | Ühendus | 3-way handshake enne andmeid | Pole — saadab kohe |
-| Kinnitused | Iga segment kinnitatakse | Pole — "fire and forget" |
+| Kinnitused | Kättesaadud andmed kinnitatakse | Pole — "fire and forget" |
 | Järjekord | Garanteeritud | Pole — paketid võivad tulla suvalises järjekorras |
 | Kiirus | Aeglasem (overhead) | Kiirem (minimaalne overhead) |
 | Päise suurus | 20+ baiti | 8 baiti |
@@ -161,7 +161,7 @@ Transpordikiht lahendab probleemi "üks IP, palju rakendusi" — pordinumber on 
     1) Klient saadab SYN ("tahan rääkida"). 2) Server vastab SYN+ACK ("kuulen, mina ka"). 3) Klient kinnitab ACK-ga ("ok, alustame"). Alles seejärel algab andmeedastus.
 
 ??? question "3. Miks kasutab DNS nii TCP-d kui UDP-d?"
-    Tavapäringud kasutavad UDP-d (kiire, üks väike pakett). Tsoonitransfeerid serverite vahel kasutavad TCP-d (suured andmemahud, vajab usaldusväärsust).
+    Tavapäringud kasutavad UDP-d (kiire, üks väike pakett). Tsoonitransfeerid serverite vahel ja UDP jaoks liiga suured vastused kasutavad TCP-d (suured andmemahud, vajab usaldusväärsust).
 
 ??? question "4. Miks kasutab VoIP UDP-d, mitte TCP-d?"
     Reaalajasuhtluses on kiirus kriitilisem kui kadunud pakettide uuesti saatmine. Kui TCP saadaks kadunud paketi uuesti, tekiks viivitus — parem üks klõps kui pidev kokutamine.
@@ -169,6 +169,6 @@ Transpordikiht lahendab probleemi "üks IP, palju rakendusi" — pordinumber on 
 ??? question "5. Su brauser avab google.com. Milline on sihtport ja miks?"
     Sihtport on 443 (HTTPS). Su brauser valib juhusliku lähtepordi (nt 52431), et vastused jõuaksid tagasi just selle brauseri lehe juurde.
 
-[^rfc793]: Postel, J. (1981). *Transmission Control Protocol*. RFC 793. https://datatracker.ietf.org/doc/html/rfc793
+[^rfc793]: Eddy, W. (toim.) (2022). *Transmission Control Protocol (TCP)*. RFC 9293 (asendab RFC 793, 1981). https://datatracker.ietf.org/doc/html/rfc9293
 
 [^rfc768]: Postel, J. (1980). *User Datagram Protocol*. RFC 768. https://datatracker.ietf.org/doc/html/rfc768
