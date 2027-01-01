@@ -143,7 +143,7 @@ Kasutusalad: kontaktivaba maksmine (telefon terminali vastu), hotellitoakaardid,
 
 ## LoRaWAN
 
-LoRaWAN on juhtmevabasid võrkude "maratonijooksja" — aeglane (alla 50 kbps), kuid ülipika ulatusega (kuni 15 km linnades, kuni 40+ km maapiirkondades) ja aastatepikkuse aku kestvusega. Üks lüüs (*gateway*) katab terve linna.
+LoRaWAN on juhtmevabasid võrkude "maratonijooksja" — aeglane (alla 50 kbps), kuid ülipika ulatusega (tavaliselt 2–5 km linnas, kuni ~15 km maapiirkonnas) ja aastatepikkuse aku kestvusega. Üks lüüs (*gateway*) katab terve linna.
 
 Kus seda Eestis kasutatakse? Parkimisandurid (kas koht on vaba?), prügikastide täituvuse jälgimine, farmi mullasensorid (niiskus, temperatuur), veelekete tuvastamine veetorudes. Kõik need vajavad edastada vaid väikeseid andmepakette pika vahemaa tagant — ja akut vahetada iga paari aasta tagant, mitte iga nädal.
 

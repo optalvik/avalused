@@ -23,7 +23,7 @@ Kommutaator töötab [andmesidekihis](../teooria/04_andmesidekiht.md) (Layer 2) 
 
 !!! info "Vajalikud materjalid"
     - Cisco Packet Tracer
-    - Seadmed: 1× Cisco 4221 ruuter (R1), 1× Cisco 2960 kommutaator (S1), 2× PC
+    - Seadmed: 1× Cisco 4321 ruuter (R1), 1× Cisco 2960 kommutaator (S1), 2× PC
 
 ## Osa 1: Topoloogia ja adresseerimistabel
 

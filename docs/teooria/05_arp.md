@@ -25,7 +25,7 @@ Eelmises peatükis õppisime, et MAC-aadress ütleb "kellele praegu anda" ja IP-
 
 Kui PC1 tahab saata paketi aadressile 192.168.1.20, siis ta peab teadma vastava seadme MAC-aadressi, et Ethernet-kaader õigesti koostada. IP-aadress on teada, aga MAC? Ei aimugi.
 
-Selle lahendas 1982. aastal **David Plummer** MIT-ist — ta kirjutas ühe lehekülje pikkuse protokolli nimega **ARP** (*Address Resolution Protocol*).[^rfc826] Lihtne, elegantne ja kasutusel tänaseni. 42 aastat hiljem töötab su arvutis seesama protokoll, mille 20-aastane üliõpilane kunagi välja mõtles.
+Selle lahendas 1982. aastal **David Plummer** MIT-ist — ta kirjeldas lühikeses dokumendis protokolli nimega **ARP** (*Address Resolution Protocol*).[^rfc826] Lihtne, elegantne ja kasutusel tänaseni. Üle 40 aasta hiljem töötab su arvutis seesama protokoll.
 
 ## Kuidas ARP töötab
 
@@ -71,7 +71,7 @@ Nüüd teab PC1 sihtkoha MAC-aadressi ja saab kaadri õigesti saata. Kogu protse
 
 Iga ARP-vastus salvestatakse **ARP-tabelisse** (*ARP cache*) — see on nagu telefoniraamat, kus IP-aadresside kõrval on MAC-aadressid. Järgmisel korral samale IP-le saates ei pea arvuti enam broadcast-päringut tegema.
 
-ARP-tabeli kirjed aeguvad tavaliselt 2–5 minuti pärast. Miks? Seadmed vahetuvad, IP-aadresse jagatakse ümber, võrgukaarte vahetatakse. Aegumine tagab, et vanad seosed ei tekita probleeme.
+ARP-tabeli kirjed aeguvad. Kui kiiresti, sõltub süsteemist: arvutis tavaliselt sekunditest mõne minutini, Cisco ruuteris vaikimisi 4 tunniga. Miks? Seadmed vahetuvad, IP-aadresse jagatakse ümber, võrgukaarte vahetatakse. Aegumine tagab, et vanad seosed ei tekita probleeme.
 
 **Proovi oma arvutis:**
 
@@ -92,10 +92,10 @@ Internet  192.168.1.1  -    a0b1.c2d3.e4f5  ARPA  Gi0/0
 Internet  192.168.1.20 5    ddee.ff44.5566  ARPA  Gi0/0
 ```
 
-`dynamic` tähendab, et kirje õpiti ARP kaudu. `Age` näitab minuteid viimasest värskendusest. `-` tähendab seadme enda aadressi.
+`ARPA` tähendab tavalist Etherneti kapseldust. `Age` näitab minuteid viimasest värskendusest. `-` tähendab seadme enda aadressi.
 
 !!! tip "Praktiline katsetamine"
-    Proovi: ava käsurida, tee `ping 192.168.1.1` (su default gateway) ja kohe pärast seda `arp -a`. Sa näed, et gateway MAC ilmus tabelisse. Enne pingi polnud seda seal.
+    Proovi: ava käsurida, tee `ping 192.168.1.1` (su default gateway) ja kohe pärast seda `arp -a`. Sa näed, et gateway MAC ilmus tabelisse. Kui arvuti polnud gateway'ga enne suhelnud, siis enne pingi seda seal polnud.
 
 ## Gratuitous ARP — "teadaanne ilma küsimata"
 

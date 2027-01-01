@@ -107,9 +107,9 @@ IBM Token Ring (1980ndad) oli selle topoloogia kuulsaim esindaja. Idee oli nutik
   <figcaption>Joonis 0.31. Võrktopoloogia — iga seade ühendatud mitme teisega (Talvik, 2025). Loodud tehisintellekti abil.</figcaption>
 </figure>
 
-Võrktopoloogia on nagu kindlustuspoliis — iga seade on ühendatud mitme teise seadmega, nii et kui üks ühendus katkeb, leiavad andmed alternatiivse tee. Just sellist topoloogiat kasutas ka ARPANET — sõjaväevõrk, mis pidi töötama isegi siis, kui osa ühendusi tuumalõhkepaisu tõttu hävis.
+Võrktopoloogia on nagu kindlustuspoliis — iga seade on ühendatud mitme teise seadmega, nii et kui üks ühendus katkeb, leiavad andmed alternatiivse tee. Just sellist topoloogiat kasutas ka ARPANET. Levinud müüt ütleb, et see ehitati tuumasõja üleelamiseks; tegelik eesmärk oli jagada uurimisasutuste arvutiressursse, aga alternatiivsed teed tegid võrgu ka töökindlaks.
 
-Tänapäeva **Internet** on maailma suurim mesh-võrk. Kui kaabel Atlandi ookeanis katki läheb (ja see juhtub — haid närivad merepõhjakaableid!), suunavad ruuterid liikluse automaatselt ümber teist teed pidi.
+Tänapäeva **Internet** on maailma suurim mesh-võrk. Kui kaabel Atlandi ookeanis katki läheb (ja see juhtub üle 100 korra aastas, enamasti kalalaevade ja ankrute tõttu), suunavad ruuterid liikluse automaatselt ümber teist teed pidi.
 
 | Eelised | Puudused |
 |---|---|

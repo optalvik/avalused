@@ -33,7 +33,7 @@ Ruuter on Layer 3 seade, mis **ühendab erinevaid võrke**.[^rfc791] Igal ruuter
 
 Nüüdseks oleme läbinud kolm võrguseadet kolmel OSI kihil: hub (kiht 1) kordistab signaale kõigile, kommutaator (kiht 2) saadab õigesse porti MAC-i järgi, ruuter (kiht 3) saadab õigesse võrku IP järgi. Iga kiht lisab tarkust.
 
-Natuke ajalugu: 1969. aastal ühendas **ARPANET** USA ülikoolid ja sõjaväelaborid — alguses ainult neli sõlme. Probleem oli sama, mis täna: kuidas saata andmeid arvutist A arvutisse B, kui teel on mitu vahejaama? Lahendus oli **pakettide marsruutimine** — iga vaheseade vaatab sihtaadressi ja otsustab, kuhu edasi saata. See põhimõte ei ole 50+ aastaga muutunud.
+Natuke ajalugu: 1969. aastal ühendas **ARPANET** USA ülikoolid ja uurimisasutused — alguses ainult neli sõlme. Probleem oli sama, mis täna: kuidas saata andmeid arvutist A arvutisse B, kui teel on mitu vahejaama? Lahendus oli **pakettide marsruutimine** — iga vaheseade vaatab sihtaadressi ja otsustab, kuhu edasi saata. See põhimõte ei ole 50+ aastaga muutunud.
 
 ## Default gateway — uks välismaailma
 
@@ -114,7 +114,7 @@ Dünaamilisi marsruutimisprotokolle (OSPF, EIGRP, BGP) käsitleme hiljem. Praegu
 
 ## Paketi teekond — kogu pilt
 
-Mäletad Haapsalu-Tallinna analoogiat? Sõiduk (MAC) vahetub, aga reis (IP) jääb samaks. Vaatame, kuidas see ruuteri vaatenurgast välja näeb.
+Mäletad Haapsalu-Tallinna analoogiat? Sõiduk (MAC) vahetub, aga reisi siht (siht-IP) jääb samaks. Vaatame, kuidas see ruuteri vaatenurgast välja näeb.
 
 <figure markdown="span">
   ![Paketi teekond](../assets/t05_google_teekond.png)
@@ -125,7 +125,7 @@ Su arvuti (192.168.1.10) tahab jõuda Google'i serverini (8.8.8.8):
 
 1. **Su arvuti** vaatab: 8.8.8.8 ei ole minu võrgus → saadab paketi **default gateway-le** (192.168.1.1).
 
-2. **Kodune ruuter** vaatab IP sihtaadressi: 8.8.8.8. Otsib marsruutimistabelist → vaikemarsruut ütleb: "saada ISP ruuterile". Ehitab uue kaadri ja saadab edasi.
+2. **Kodune ruuter** vaatab IP sihtaadressi: 8.8.8.8. Otsib marsruutimistabelist → vaikemarsruut ütleb: "saada ISP ruuterile". Vahetab privaatse lähte-IP oma avaliku aadressi vastu ([NAT](08_ipv4.md)), ehitab uue kaadri ja saadab edasi.
 
 3. **ISP ruuter** teeb sama — vaatab IP-d, otsib tabelist, saadab edasi.
 

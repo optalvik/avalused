@@ -45,14 +45,16 @@ Klient (IP puudub)                    DHCP Server (192.168.1.1)
         │                                       │
         │──── 1. Discover (broadcast) ─────────→│  "Kas keegi jagab IP-d?"
         │                                       │
-        │←─── 2. Offer (unicast) ──────────────│  "Pakun 192.168.1.50, lease 8h"
+        │←─── 2. Offer (unicast*) ─────────────│  "Pakun 192.168.1.50, lease 8h"
         │                                       │
         │──── 3. Request (broadcast) ──────────→│  "Tahan seda IP-d!"
         │                                       │
-        │←─── 4. Ack (unicast) ────────────────│  "Kinnitatud, see on sinu"
+        │←─── 4. Ack (unicast*) ───────────────│  "Kinnitatud, see on sinu"
         │                                       │
      [seadistab võrgukaardi — valmis]
 ```
+
+\* Kui klient seda palub, saadab server Offer'i ja Ack'i samuti broadcast'ina. Wiresharkis võid näha mõlemat varianti.
 
 **Discover** — kliendil pole veel IP-aadressi ega teadmist, kas võrgus üldse DHCP server on. Ta saadab broadcast-kaadri (siht-MAC: `FF:FF:FF:FF:FF:FF`, siht-IP: `255.255.255.255`). See on nagu häält tõstes küsida tühjal tänaval: "On siin kedagi?"
 
@@ -97,7 +99,7 @@ Mõned IP-aadressid ei tohi kunagi DHCP kaudu välja minna:
 
 ### Interneti "telefoniraamat"
 
-1983\. aastal oli internet kasvanud mõnesajani hostini ja iga arvuti nimi oli kirjas ühes failis nimega **HOSTS.TXT**, mida hallati Stanford'i ülikoolis. Iga kord, kui keegi lisas uue arvuti, pidi keegi selle faili uuendama ja kõik teised pidid uue versiooni alla laadima. See ei skaleerunud.
+1983\. aastal oli internet kasvanud mõnesajani hostini ja iga arvuti nimi oli kirjas ühes failis nimega **HOSTS.TXT**, mida haldas Stanfordi uurimisinstituut (SRI). Iga kord, kui keegi lisas uue arvuti, pidi keegi selle faili uuendama ja kõik teised pidid uue versiooni alla laadima. See ei skaleerunud.
 
 **Paul Mockapetris** pakkus 1983. aastal välja **DNS** (*Domain Name System*)[^rfc1035] — hajutatud, hierarhilise süsteemi, kus iga server vastutab oma tüki eest. Keegi ei tea kõike, aga kõik koos teavad kõike. See on üks interneti elegantsemaid lahendusi ja töötab tänaseni peaaegu muutumatul kujul.
 
@@ -128,7 +130,7 @@ Tipus on 13 **juurserveri** komplekti (*root servers*), sealt hargnevad tippdome
 | **AAAA** | Nimi → IPv6 aadress | `google.com` → `2607:f8b0:...` |
 | **CNAME** | Alias teisele nimele | `www.hkhk.ee` → `hkhk.ee` |
 | **MX** | E-posti server | `hkhk.ee` → `mail.hkhk.ee` |
-| **NS** | Nimeserver | `ee` → `ns.telia.ee` |
+| **NS** | Domeeni nimeserver | `hkhk.ee` → `hkhk.ee` nimeserveri nimi |
 
 *Tabel 13.2. DNS kirjetüübid*
 
@@ -168,7 +170,7 @@ Name:    hkhk.ee
 Address: 194.x.x.x
 ```
 
-`Non-authoritative answer` tähendab, et vastus tuli cache-st, mitte otse hkhk.ee nimeserverist. `Non-existent domain` → kas nimi on vale või DNS-server ei tööta.
+`Non-authoritative answer` tähendab, et vastas server, kes ise hkhk.ee eest ei vastuta (tavaliselt oma cache-st). `Non-existent domain` → DNS-server töötab, aga sellist nime pole: kontrolli kirjapilti. Kui DNS-server ise ei vasta, näed hoopis `DNS request timed out`.
 
 !!! tip "Proovi ise"
     Käsurealt: `nslookup hkhk.ee 8.8.8.8` — see küsib Google'i DNS-serverilt. Kui su tavapärane DNS ei tööta, aga Google'i oma töötab, on probleem su ISP DNS-serveris.

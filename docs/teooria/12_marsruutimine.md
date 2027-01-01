@@ -266,13 +266,13 @@ Erinevalt RIP-ist ei saada OSPF perioodiliselt tervet marsruutimistabelit, vaid 
 
 ### EIGRP — Enhanced Interior Gateway Routing Protocol
 
-EIGRP on Cisco loodud protokoll, mis ühendab mõlema eelmise parimad omadused.[^rfc7868] Ametlikult nimetatakse seda **hübriidprotokolliks**. EIGRP kasutab bandwidth ja delay meetrikat ning hoiab meeles **varuteid** — kui peamine tee katkeb, lülitub ta varulahendusele sekunditega, ilma kogu võrku ümber arvutamata.
+EIGRP on Cisco loodud protokoll, mis ühendab mõlema eelmise parimad omadused.[^rfc7868] Õpikutes nimetatakse seda sageli **hübriidprotokolliks**, Cisco ise nimetab täiustatud distantsvektorprotokolliks (*advanced distance vector*). EIGRP kasutab bandwidth ja delay meetrikat ning hoiab meeles **varuteid** — kui peamine tee katkeb, lülitub ta varulahendusele sekunditega, ilma kogu võrku ümber arvutamata.
 
 | Omadus | Väärtus |
 |---|---|
 | Tüüp | Hybrid |
 | Metric | Bandwidth + Delay |
-| Max hop | 255 |
+| Max hop | 100 vaikimisi, kuni 255 |
 | Konvergents | Väga kiire (< 1 sek) |
 | Standard | Cisco (osaliselt avatud) |
 
@@ -291,7 +291,7 @@ Millal mida kasutada? Lihtne reegel: RIP on õppimiseks, OSPF on ettevõtetele, 
 | Omadus | RIP | OSPF | EIGRP |
 |---|---|---|---|
 | Metric | Hop count | Cost (bandwidth) | Bandwidth + Delay |
-| Max hop | 15 | Piiramatu | 255 |
+| Max hop | 15 | Piiramatu | 100 vaikimisi, kuni 255 |
 | Konvergents | Minutid | Sekundid | < 1 sekund |
 | Standard | Avatud | Avatud | Cisco |
 | Kasutus | Õppetöö | Ettevõtted, ISP-d | Cisco võrgud |
@@ -375,7 +375,7 @@ Praktikas kasutatakse tihti mõlemat koos: dünaamiline protokoll haldab sisesuh
 
 Marsruutimine on protsess, kus ruuter valib pakettidele parima tee marsruutimistabeli põhjal. Connected routes tekivad automaatselt, kui liidesele antakse IP-aadress. Staatilised marsruudid lisab administraator käsuga `ip route` ja need peavad olema mõlemas suunas. Default route (0.0.0.0/0) katab kõik tundmatud võrgud — eriti kasulik stub-võrkudes. Longest prefix match tagab, et ruuter valib alati täpseima kirje.
 
-Dünaamilised protokollid automatiseerivad marsruutide levitamist: RIP loeb hop-e ja on lihtne aga aeglane, OSPF arvutab lühima tee lingi kiiruse põhjal ja on ettevõtete standard, EIGRP on Cisco hübriidprotokoll, mis taastub kõige kiiremini. Ruuter valib esmalt madalama AD-ga allika, seejärel madalama meetrikaga tee.
+Dünaamilised protokollid automatiseerivad marsruutide levitamist: RIP loeb hop-e ja on lihtne aga aeglane, OSPF arvutab lühima tee lingi kiiruse põhjal ja on ettevõtete standard, EIGRP on Cisco hübriidprotokoll, mis taastub kõige kiiremini. Kui sama võrku teab mitu allikat, pääseb tabelisse madalama AD-ga allikas, sama protokolli sees madalama meetrikaga tee. Paketi edastamisel võidab tabelis olevatest kirjetest alati pikim prefiks.
 
 ---
 

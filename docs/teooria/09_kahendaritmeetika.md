@@ -175,7 +175,7 @@ Alamvõrgud: .0, .16, .32, .48, .64, .80 ... .240
 Üks lahutustehe ja sa tead kohe, kus alamvõrgud algavad. Järgmises peatükis kasutame seda kogu aeg.
 
 !!! note "Uudishimulikele: IPv6 ja kahendsüsteem"
-    IPv4 aadress on 32 bitti — aga IPv6 on **128 bitti**! IPv6 kasutab heksadetsimaalsüsteemi (alus 16), kus iga sümbol esindab 4 bitti. Näiteks: `2001:0db8:85a3::8a2e:0370:7334`. Kahendsüsteemi tundmine aitab ka IPv6 mõista, sest heksadetsimaalne on sisuliselt binaarse lühend. IPv6-st räägime põhjalikumalt hilisemates peatükkides.
+    IPv4 aadress on 32 bitti — aga IPv6 on **128 bitti**! IPv6 kasutab heksadetsimaalsüsteemi (alus 16), kus iga sümbol esindab 4 bitti. Näiteks: `2001:0db8:85a3::8a2e:0370:7334`. Kahendsüsteemi tundmine aitab ka IPv6 mõista, sest heksadetsimaalne on sisuliselt binaarse lühend.
 
 !!! info "Uuri ise"
     - [Binary Game](https://learningcontent.cisco.com/games/binary/index.html) — Cisco interaktiivne mäng, mis teeb harjutamise lõbusaks

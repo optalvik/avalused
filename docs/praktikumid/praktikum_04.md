@@ -32,14 +32,10 @@ DHCP (*Dynamic Host Configuration Protocol*) võimaldab arvutitel saada IP-aadre
 ### Topoloogia
 
 ```text
-                    [Server-DHCP]
-                          |
-                        Fa0/5
-                          |
-[PC1]---[PC2]---[SW1]---[R1]---[SW2]---[PC3]---[PC4]
- .10     DHCP           |   |          .30    DHCP
-              Gi0/0    Gi0/1          Fa0/1
-         192.168.1.0/24      192.168.2.0/24
+[PC1] .10 ────┐                                    ┌──── [PC3] .30
+[PC2] DHCP ───┼── [SW1] ──── [R1] ──── [SW2] ──────┤
+[Server] .100 ┘        Gi0/0      Gi0/1            └──── [PC4] DHCP
+        192.168.1.0/24                192.168.2.0/24
 ```
 
 ### Adresseerimistabel
@@ -156,7 +152,7 @@ Kliki Server-DHCP → **Services** → **DHCP**.
 | Pool Name | Network1 |
 | Default Gateway | 192.168.1.1 |
 | DNS Server | 8.8.8.8 |
-| Start IP Address | 192.168.1.10 |
+| Start IP Address | 192.168.1.150 |
 | Subnet Mask | 255.255.255.0 |
 | Max Users | 50 |
 
@@ -171,13 +167,16 @@ Kliki **Save**, seejärel **Add** uue pooli jaoks.
 | Pool Name | Network2 |
 | Default Gateway | 192.168.2.1 |
 | DNS Server | 8.8.8.8 |
-| Start IP Address | 192.168.2.10 |
+| Start IP Address | 192.168.2.150 |
 | Subnet Mask | 255.255.255.0 |
 | Max Users | 50 |
 
 *Tabel 4.4. DHCP pool Network2*
 
 Kliki **Save**. Veendu, et **Service = On**.
+
+!!! warning "Miks algab vahemik .150-st?"
+    Staatilised aadressid (PC1 `.10`, PC3 `.30`, server `.100`) peavad jääma DHCP vahemikust välja. Muidu võib server sama aadressi teisele arvutile anda ja tekib IP-konflikt.
 
 ## Osa 4: PC-de ja kommutaatorite konfigureerimine
 
@@ -251,7 +250,7 @@ C:\> ipconfig /renew
 C:\> ipconfig
 ```
 
-`release` tagastab IP servile, `renew` küsib uue.
+`release` tagastab IP serverile, `renew` küsib uue.
 
 ## Osa 6: Tõrkeotsing
 

@@ -138,7 +138,7 @@ PC2 vastab oma MAC-aadressiga. Kommutaator teab juba PC1 asukohta (õppis kaader
 Kommutaator teab nüüd mõlema seadme asukohta ja saadab ping request/reply **otse õigesse porti**.
 
 !!! tip "Põhiidee"
-    Kommutaator õpib **lähte-MAC** väljast, mitte siht-MAC-ist. Esimene kaader alati flooding, edasi forwarding.
+    Kommutaator õpib **lähte-MAC** väljast, mitte siht-MAC-ist. Broadcast ja tundmatu siht-MAC lähevad kõigisse portidesse (flooding), teadaolev siht-MAC ainult õigesse porti (forwarding).
 
 ## Osa 5: Lisauurimine
 

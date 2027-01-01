@@ -104,7 +104,7 @@ end
 show running-config
 ```
 
-Prompt muutub: `SW-XX#`. `show running-config` näitab sinu hostname'i ja rida `enable secret 5 ...` (parool on krüpteeritud). Hostname näitab, millise seadmega töötad. Paroolid kaitsevad kommutaatorit.
+Prompt muutub: `SW-XX#`. `show running-config` näitab sinu hostname'i ja rida `enable secret 5 ...` (paroolist on salvestatud räsi, mitte parool ise). Hostname näitab, millise seadmega töötad. Paroolid kaitsevad kommutaatorit.
 
 📷 **Tõend:** ekraanipilt `show running-config` algusest → `show-run.png`
 

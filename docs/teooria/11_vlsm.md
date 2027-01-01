@@ -23,7 +23,7 @@ Eelmises peatükis jagasime võrgu neljaks võrdseks /26 alamvõrguks, igaühes 
   <figcaption>Joonis 11.1. Jäik (FLSM) vs paindlik (VLSM) alamvõrgustamine — VLSM kohandab iga ploki suuruse vajaduse järgi (Talvik, 2025). Loodud tehisintellekti abil.</figcaption>
 </figure>
 
-Mõtle oma kooli peale: arvutiklassis on 30 õpilast, õpetajate toas 10 arvutit, serverite ruumis 5 seadet ja kahe ruuteri vahel on punkt-punkt link, mis vajab ainult 2 aadressi. Kui annad igale osakonnale /26 (62 hosti), siis serveriruum ja ruuteri link raiskavad kokku üle 120 aadressi, mida keegi ei kasuta. Ja kui arvutiklass vajab rohkem kui 62 — ei mahu üldse.
+Mõtle oma kooli peale: arvutiklassis on 30 õpilast, õpetajate toas 10 arvutit, serverite ruumis 5 seadet ja kahe ruuteri vahel on punkt-punkt link, mis vajab ainult 2 aadressi. Kui annad igale osakonnale /26 (62 hosti), siis serveriruum ja ruuteri link raiskavad kokku üle 110 aadressi, mida keegi ei kasuta. Ja kui arvutiklass vajab rohkem kui 62 — ei mahu üldse.
 
 ## VLSM — erinevad maskid ühes võrgus
 
